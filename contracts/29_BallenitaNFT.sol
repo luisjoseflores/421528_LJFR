@@ -54,7 +54,16 @@ contract BallenitaNFT is ERC721, Ownable {
         }
 
         return resultado;
+    }
 
+    function cambiarRareza(uint256 _id, uint256 _rareza) public onlyOwner {
+        //validacion de que el token existe
+        require(_ownerOf(_id) != address(0), "El NFT no existe"); //devuelve 0
+
+        //validacion para que la rareza sea > 0
+        require(_rareza > 0, "Rareza no valida");
+
+        posters[_id].rareza = _rareza;
     }
 
 }
